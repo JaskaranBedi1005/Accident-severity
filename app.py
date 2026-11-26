@@ -208,7 +208,8 @@ with tab_predict:
             "Prediction mode", list(modes), default=bundle["default_mode"], key="mode",
             help="Safety-first treats all three classes as equally important, so it flags Serious and Fatal far "
                  "more often (more severe accidents caught, more false alarms). Balanced gives the best overall "
-                 "trade-off (highest macro F1).") or bundle["default_mode"]
+                 "trade-off. In the improved model, its decision rules maximise macro F1 while targeting "
+                 "at least 82% accuracy on training cross-validation predictions; unseen results can differ.") or bundle["default_mode"]
 
         with st.container(border=True, key="grp_when"):
             st.html('<p class="group-name">When</p>')
@@ -315,9 +316,9 @@ with tab_perf:
             f'In <b>Balanced</b> mode it reaches <b>{cv.loc["accuracy", ("Balanced", "mean")]*100:.1f}% accuracy</b> and '
             f'<b>{cv.loc["macro F1", ("Balanced", "mean")]:.3f} macro F1</b>; in <b>Safety-first</b> mode it catches '
             f'<b>{cv.loc["recall Fatal", ("Safety-first", "mean")]*100:.0f}% of fatal accidents</b>. '
-            f'Figures are nested 5-fold cross-validation over all {report["n_train"]:,} labelled rows.</p>')
+            f'Figures are grouped 5-fold cross-validation over all {report["n_train"]:,} labelled rows.</p>')
 
-    section("Headline results: nested 5-fold cross-validation")
+    section("Headline results: grouped 5-fold cross-validation")
     head = pd.DataFrame({m: {
         "Accuracy": cvcell(m, "accuracy"), "Macro F1": cvcell(m, "macro F1", False),
         "Balanced accuracy": cvcell(m, "balanced accuracy", False),
@@ -326,12 +327,18 @@ with tab_perf:
         "Weights (Serious, Fatal)": f'×{modes[m]["Serious Injury"]:g}, ×{modes[m]["Fatal injury"]:g}'}
         for m in modes}).T
     st.html(html_table(head, index_name="Mode"))
-    st.caption("Fatal recall varies by ±12 to 17 points between folds because each fold holds only about 16 fatal accidents.")
+    fatal_sd = [cv.loc["recall Fatal", (m, "std")] * 100 for m in modes]
+    st.caption(f"Fatal recall has a standard deviation of {min(fatal_sd):.0f} to {max(fatal_sd):.0f} percentage points "
+               "across folds because each fold holds only about 16 fatal records.")
+    if "evaluation_protocol" in report:
+        st.caption("Internal evaluation: model settings were selected on development data. "
+                   "Decision rules were fitted inside each outer training fold. "
+                   "The comparison below also includes a fixed holdout excluded from model selection.")
 
     section("Every model compared on the held-out validation set")
     val = report["validation"].copy()
     nfat = report["val_counts"]["Fatal injury"]
-    st.caption(f'{report["n_val"]:,} accidents, split by accident; {nfat} of them fatal, so one fatal case moves Fatal recall by '
+    st.caption(f'{report["n_val"]:,} records, split by accident; {nfat} of them fatal, so one fatal case moves Fatal recall by '
                f'{100 / nfat:.0f} points. Always predicting "Slight" already scores 86% accuracy.')
     val = val.apply(pd.to_numeric, errors="coerce").rename(columns={
         "accuracy": "Accuracy", "precision (macro)": "Precision (macro)", "recall (macro)": "Recall (macro)",
@@ -349,7 +356,8 @@ with tab_perf:
     shown = pd.DataFrame({c: [("–" if pd.isna(v) else fmt.get(c, "{}").format(v)) for v in val[c]] for c in val.columns},
                          index=val.index)
     st.html(html_table(shown, highlight=(best_row, "Macro F1"), index_name="Model"))
-    st.caption("Highlighted: best macro F1. Rows without class weights (the accuracy trap) are in notebooks/02_modeling.ipynb.")
+    st.caption("Highlighted: best macro F1. Improved RF rows use the same 1,643-row holdout as the original models. "
+               "See scripts/train_improved.py for the new training procedure.")
 
     section("Confusion matrices of the final model (validation set)")
     cms = st.columns(2, gap="large")
@@ -367,7 +375,8 @@ with tab_perf:
     imp["label"] = imp["feature"].map(FEATURE_LABEL).fillna(imp["feature"])
     imp["top"] = imp["importance"].rank(ascending=False) <= 3
     with st.container(border=True, key="pnl_importance"):
-        chart_head("Junction type, day of week and hour of day matter most",
+        top_features = imp.nlargest(3, "importance")["label"].tolist()
+        chart_head(", ".join(top_features) + " matter most",
                    "Drop in macro F1 when the feature is shuffled (permutation importance, validation set)")
         st.altair_chart(alt.Chart(imp).mark_bar(cornerRadiusEnd=2).encode(
             x=alt.X("importance:Q", title="Drop in macro F1"),

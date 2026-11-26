@@ -20,12 +20,12 @@ shows model performance and data insights credibly.
 ## Positioning
 Honest evaluation over inflated numbers: the project shows why accuracy is misleading on this imbalanced data
 (86% Slight), removes post-accident leakage columns, splits by accident, and offers two operating modes
-(Balanced = best macro F1, Safety-first = catch more severe accidents at the cost of false alarms).
+(Balanced = macro F1 with an accuracy target on training OOF predictions, Safety-first = catch more severe accidents at the cost of false alarms).
 
 ## Operating Context
-- Run locally only: `.venv\Scripts\streamlit run app.py`. No hosting.
-- Built with Streamlit + scikit-learn; model bundle at `models/best_model.joblib`; shared preprocessing in `src/`.
-- Supporting material: notebooks `notebooks/01_eda.ipynb`, `notebooks/02_modeling.ipynb`; project PPT (PDF in repo root).
+- Run locally with `.venv\Scripts\streamlit run app.py`, or use the published Streamlit app at https://accident-severity-tiet.streamlit.app/.
+- Built with Streamlit + scikit-learn; improved model bundle at `models/best_model.joblib`; original model preserved at `models/original_model.joblib`; shared preprocessing in `src/`.
+- Supporting material: original notebooks `notebooks/01_eda.ipynb`, `notebooks/02_modeling.ipynb`; current training in `scripts/train_improved.py`, exact results in `outputs/model_improvement_report.json`. The project presentation is delivered separately.
 
 ## Capabilities and Constraints
 - Pages: prediction form, model performance, data insights (confirmed). No preset scenarios requested.
@@ -35,8 +35,8 @@ Honest evaluation over inflated numbers: the project shows why accuracy is misle
 - Fatal class is rare (82 training rows); predictions are a risk indicator, not a certainty — the UI must not overclaim.
 
 ## Evidence on Hand
-- Real validation metrics and EDA findings in the notebooks and README.md. No users, deployments or external
-  validation exist; never fabricate them.
+- Real validation metrics and EDA findings in the notebooks, improvement report and README.md. The published
+  Streamlit app is available for demonstrations. No independent external validation is supplied.
 
 ## Product Principles
 1. Explain, don't just predict: every result should be understandable by an examiner in seconds.

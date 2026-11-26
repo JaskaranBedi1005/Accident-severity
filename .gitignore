@@ -3,6 +3,9 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.pytest_cache/
+.experiments/
+.training/
 
 # Impeccable working files (keep design.json and surfaces/)
 .impeccable/review/

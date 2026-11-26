@@ -1,0 +1,353 @@
+{
+  "model": {
+    "n_estimators": 300,
+    "max_depth": 25,
+    "min_samples_leaf": 3,
+    "max_features": 0.5,
+    "class_weight_rule": "sqrt_inverse_frequency",
+    "random_state": 42,
+    "n_jobs": 4
+  },
+  "decision_rules": {
+    "accuracy_target_on_training_oof": 0.82,
+    "minimum_training_oof_recall": {
+      "Serious Injury": 0.1,
+      "Fatal injury": 0.1
+    },
+    "serious_grid": [
+      0.25,
+      6,
+      0.125
+    ],
+    "fatal_grid": [
+      0.25,
+      12,
+      0.25
+    ]
+  },
+  "data_sha256": "c0ddb80c64bada8a6b833077d5f4a861114d709fd008a7aa70134fbd3353e7c5",
+  "original_model_sha256": "270e4c6c40d33d93296a135db8b7473e0c7492a9604192bcf97ab4b0912a6afe",
+  "selection": "Three-fold grouped development OOF; no holdout scores used for selection",
+  "outer_split": "StratifiedGroupKFold(5, shuffle=True, random_state=42)",
+  "inner_split": "StratifiedGroupKFold(3, shuffle=True, random_state=123)",
+  "caveat": "RF settings selected on development rows. CV is an internal estimate with nested threshold fitting, not fully nested hyperparameter selection. The fixed 20% holdout was excluded from model/rule selection.",
+  "holdout_rows": 1643,
+  "holdout_class_counts": {
+    "Slight Injury": 1416,
+    "Serious Injury": 210,
+    "Fatal injury": 17
+  },
+  "holdout": {
+    "original / Balanced": {
+      "accuracy": 0.8210590383444918,
+      "macro F1": 0.44966941675174343,
+      "balanced accuracy": 0.4594961148301128,
+      "recall Slight": 0.9067796610169492,
+      "recall Serious": 0.29523809523809524,
+      "recall Fatal": 0.17647058823529413
+    },
+    "original / Safety-first": {
+      "accuracy": 0.5806451612903226,
+      "macro F1": 0.36777461841902265,
+      "balanced accuracy": 0.5179093671366852,
+      "recall Slight": 0.5769774011299436,
+      "recall Serious": 0.6238095238095238,
+      "recall Fatal": 0.35294117647058826
+    },
+    "improved / Balanced": {
+      "accuracy": 0.8393183201460742,
+      "macro F1": 0.4563687993418679,
+      "balanced accuracy": 0.4444820301001757,
+      "recall Slight": 0.9300847457627118,
+      "recall Serious": 0.2857142857142857,
+      "recall Fatal": 0.11764705882352941
+    },
+    "improved / Safety-first": {
+      "accuracy": 0.6932440657334145,
+      "macro F1": 0.41431233035531495,
+      "balanced accuracy": 0.5362191204165282,
+      "recall Slight": 0.730225988700565,
+      "recall Serious": 0.4666666666666667,
+      "recall Fatal": 0.4117647058823529
+    },
+    "published original / Balanced": {
+      "accuracy": 0.783323189287888,
+      "macro F1": 0.44676214473511133,
+      "balanced accuracy": 0.4512146101378405,
+      "recall Slight": 0.8502824858757062,
+      "recall Serious": 0.38571428571428573,
+      "recall Fatal": 0.11764705882352941
+    }
+  },
+  "cv_per_fold": {
+    "original": {
+      "Balanced": [
+        {
+          "accuracy": 0.8210590383444918,
+          "macro F1": 0.44966941675174343,
+          "balanced accuracy": 0.4594961148301128,
+          "recall Slight": 0.9067796610169492,
+          "recall Serious": 0.29523809523809524,
+          "recall Fatal": 0.17647058823529413
+        },
+        {
+          "accuracy": 0.8014616321559074,
+          "macro F1": 0.42743456294350596,
+          "balanced accuracy": 0.4228322578757151,
+          "recall Slight": 0.8899082568807339,
+          "recall Serious": 0.2535885167464115,
+          "recall Fatal": 0.125
+        },
+        {
+          "accuracy": 0.7551766138855055,
+          "macro F1": 0.4894209469010389,
+          "balanced accuracy": 0.5502029265738139,
+          "recall Slight": 0.8163841807909604,
+          "recall Serious": 0.36363636363636365,
+          "recall Fatal": 0.47058823529411764
+        },
+        {
+          "accuracy": 0.7509135200974422,
+          "macro F1": 0.5019699137864531,
+          "balanced accuracy": 0.54572798238298,
+          "recall Slight": 0.8073394495412844,
+          "recall Serious": 0.3923444976076555,
+          "recall Fatal": 0.4375
+        },
+        {
+          "accuracy": 0.748933577087142,
+          "macro F1": 0.4825612087286482,
+          "balanced accuracy": 0.5216595031492445,
+          "recall Slight": 0.8072033898305084,
+          "recall Serious": 0.3827751196172249,
+          "recall Fatal": 0.375
+        }
+      ],
+      "Safety-first": [
+        {
+          "accuracy": 0.5806451612903226,
+          "macro F1": 0.36777461841902265,
+          "balanced accuracy": 0.5179093671366852,
+          "recall Slight": 0.5769774011299436,
+          "recall Serious": 0.6238095238095238,
+          "recall Fatal": 0.35294117647058826
+        },
+        {
+          "accuracy": 0.618148599269184,
+          "macro F1": 0.3949032876935787,
+          "balanced accuracy": 0.6162683787321643,
+          "recall Slight": 0.6302046577275935,
+          "recall Serious": 0.5311004784688995,
+          "recall Fatal": 0.6875
+        },
+        {
+          "accuracy": 0.702801461632156,
+          "macro F1": 0.4083220269580567,
+          "balanced accuracy": 0.592493452656385,
+          "recall Slight": 0.760593220338983,
+          "recall Serious": 0.31100478468899523,
+          "recall Fatal": 0.7058823529411765
+        },
+        {
+          "accuracy": 0.5566382460414129,
+          "macro F1": 0.37334910346988776,
+          "balanced accuracy": 0.6088251540026045,
+          "recall Slight": 0.5504587155963303,
+          "recall Serious": 0.5885167464114832,
+          "recall Fatal": 0.6875
+        },
+        {
+          "accuracy": 0.5959780621572212,
+          "macro F1": 0.3775724779626299,
+          "balanced accuracy": 0.6119907820398454,
+          "recall Slight": 0.6122881355932204,
+          "recall Serious": 0.47368421052631576,
+          "recall Fatal": 0.75
+        }
+      ]
+    },
+    "improved": {
+      "Balanced": [
+        {
+          "accuracy": 0.8393183201460742,
+          "macro F1": 0.4563687993418679,
+          "balanced accuracy": 0.4444820301001757,
+          "recall Slight": 0.9300847457627118,
+          "recall Serious": 0.2857142857142857,
+          "recall Fatal": 0.11764705882352941
+        },
+        {
+          "accuracy": 0.8325213154689404,
+          "macro F1": 0.49038192383916873,
+          "balanced accuracy": 0.48146425440003426,
+          "recall Slight": 0.92166549047283,
+          "recall Serious": 0.2727272727272727,
+          "recall Fatal": 0.25
+        },
+        {
+          "accuracy": 0.8282582216808769,
+          "macro F1": 0.5106998890432947,
+          "balanced accuracy": 0.4792098982160377,
+          "recall Slight": 0.9152542372881356,
+          "recall Serious": 0.28708133971291866,
+          "recall Fatal": 0.23529411764705882
+        },
+        {
+          "accuracy": 0.8233861144945189,
+          "macro F1": 0.5325262523434314,
+          "balanced accuracy": 0.567329570075828,
+          "recall Slight": 0.9146083274523642,
+          "recall Serious": 0.22488038277511962,
+          "recall Fatal": 0.5625
+        },
+        {
+          "accuracy": 0.8305911029859842,
+          "macro F1": 0.4900516305198579,
+          "balanced accuracy": 0.524859996035286,
+          "recall Slight": 0.9265536723163842,
+          "recall Serious": 0.21052631578947367,
+          "recall Fatal": 0.4375
+        }
+      ],
+      "Safety-first": [
+        {
+          "accuracy": 0.6932440657334145,
+          "macro F1": 0.41431233035531495,
+          "balanced accuracy": 0.5362191204165282,
+          "recall Slight": 0.730225988700565,
+          "recall Serious": 0.4666666666666667,
+          "recall Fatal": 0.4117647058823529
+        },
+        {
+          "accuracy": 0.5889159561510353,
+          "macro F1": 0.3788473546828302,
+          "balanced accuracy": 0.5938964262841617,
+          "recall Slight": 0.5920959774170783,
+          "recall Serious": 0.5645933014354066,
+          "recall Fatal": 0.625
+        },
+        {
+          "accuracy": 0.5249695493300852,
+          "macro F1": 0.3671684180376691,
+          "balanced accuracy": 0.6396515530495169,
+          "recall Slight": 0.5035310734463276,
+          "recall Serious": 0.6507177033492823,
+          "recall Fatal": 0.7647058823529411
+        },
+        {
+          "accuracy": 0.5834348355663824,
+          "macro F1": 0.38087716462480753,
+          "balanced accuracy": 0.6123773719440064,
+          "recall Slight": 0.5850388143966125,
+          "recall Serious": 0.5645933014354066,
+          "recall Fatal": 0.6875
+        },
+        {
+          "accuracy": 0.704448507007922,
+          "macro F1": 0.4219173758662896,
+          "balanced accuracy": 0.6033861135890574,
+          "recall Slight": 0.7542372881355932,
+          "recall Serious": 0.3684210526315789,
+          "recall Fatal": 0.6875
+        }
+      ]
+    }
+  },
+  "cv_mean": {
+    "original": {
+      "Balanced": {
+        "accuracy": 0.7755088763140978,
+        "macro F1": 0.4702112098222779,
+        "balanced accuracy": 0.49998375696237335,
+        "recall Slight": 0.8455229876120873,
+        "recall Serious": 0.3375165185691501,
+        "recall Fatal": 0.31691176470588234
+      },
+      "Safety-first": {
+        "accuracy": 0.6108423060780594,
+        "macro F1": 0.38438430290063513,
+        "balanced accuracy": 0.5894974269135369,
+        "recall Slight": 0.6261044260772142,
+        "recall Serious": 0.5056231487810435,
+        "recall Fatal": 0.636764705882353
+      }
+    },
+    "improved": {
+      "Balanced": {
+        "accuracy": 0.8308150149552789,
+        "macro F1": 0.4960056990175241,
+        "balanced accuracy": 0.4994691497654723,
+        "recall Slight": 0.9216332946584851,
+        "recall Serious": 0.2561859193438141,
+        "recall Fatal": 0.3205882352941177
+      },
+      "Safety-first": {
+        "accuracy": 0.6190025827577679,
+        "macro F1": 0.39262452871338227,
+        "balanced accuracy": 0.5971061170566542,
+        "recall Slight": 0.6330258284192354,
+        "recall Serious": 0.5229984051036682,
+        "recall Fatal": 0.6352941176470588
+      }
+    }
+  },
+  "cv_std": {
+    "original": {
+      "Balanced": {
+        "accuracy": 0.033440027544363995,
+        "macro F1": 0.030748815139165907,
+        "balanced accuracy": 0.05629373878438923,
+        "recall Slight": 0.048728524452792445,
+        "recall Serious": 0.060349128266132236,
+        "recall Fatal": 0.156593480598938
+      },
+      "Safety-first": {
+        "accuracy": 0.05608199719059428,
+        "macro F1": 0.01679078525683472,
+        "balanced accuracy": 0.0410183568460783,
+        "recall Slight": 0.08128756925052673,
+        "recall Serious": 0.1228666609756466,
+        "recall Fatal": 0.16070424461959404
+      }
+    },
+    "improved": {
+      "Balanced": {
+        "accuracy": 0.005852212211733019,
+        "macro F1": 0.028230442923258908,
+        "balanced accuracy": 0.0474550539419795,
+        "recall Slight": 0.006813235571577455,
+        "recall Serious": 0.03593363260457513,
+        "recall Fatal": 0.17722342480901915
+      },
+      "Safety-first": {
+        "accuracy": 0.07717720661218772,
+        "macro F1": 0.024001334819209637,
+        "balanced accuracy": 0.03807982464775144,
+        "recall Slight": 0.10593274624572659,
+        "recall Serious": 0.10821265244723412,
+        "recall Fatal": 0.13441510325368558
+      }
+    }
+  },
+  "promotion_checks": {
+    "holdout_accuracy_improves": true,
+    "holdout_macro_f1_not_worse": true,
+    "both_minority_classes_detected": true,
+    "cv_accuracy_improves": true,
+    "cv_macro_f1_not_worse": true
+  },
+  "promoted": true,
+  "deployed_modes": {
+    "Balanced": {
+      "Slight Injury": 1.0,
+      "Fatal injury": 1.5,
+      "Serious Injury": 1.5
+    },
+    "Safety-first": {
+      "Slight Injury": 1.0,
+      "Fatal injury": 9.5,
+      "Serious Injury": 3.0
+    }
+  },
+  "elapsed_seconds": 335.0
+}
