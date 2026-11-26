@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T16:57:45+00:00",
+  "title": "Design System: Accident Severity Predictor",
+  "extensions": {
+    "colorMeta": {
+      "asphalt": {
+        "role": "primary",
+        "displayName": "Asphalt",
+        "canonical": "oklch(29.7% 0.008 264)",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#242527",
+          "#404245",
+          "#5F6165",
+          "#808287",
+          "#A3A5A9",
+          "#C7C9CD",
+          "#EDEEF2"
+        ]
+      },
+      "asphalt-lit": {
+        "role": "primary",
+        "displayName": "Lit Asphalt",
+        "canonical": "oklch(35.9% 0.010 261)",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#232528",
+          "#404246",
+          "#5E6166",
+          "#7F8288",
+          "#A2A5AA",
+          "#C6C9CE",
+          "#ECEFF2"
+        ]
+      },
+      "marking-yellow": {
+        "role": "primary",
+        "displayName": "Marking Yellow",
+        "canonical": "oklch(83.4% 0.158 89)",
+        "tonalRamp": [
+          "#180700",
+          "#382000",
+          "#5B3C00",
+          "#815A00",
+          "#A87B00",
+          "#C7A028",
+          "#E7C56D",
+          "#FFECA5"
+        ]
+      },
+      "marking-tint": {
+        "role": "primary",
+        "displayName": "Marking Tint",
+        "canonical": "oklch(95.1% 0.057 94)",
+        "tonalRamp": [
+          "#0F0B01",
+          "#2A2510",
+          "#494227",
+          "#6A6140",
+          "#8D825B",
+          "#AFA582",
+          "#D2C9AB",
+          "#F6EFD6"
+        ]
+      },
+      "severity-slight": {
+        "role": "secondary",
+        "displayName": "Slight Green",
+        "canonical": "oklch(62.1% 0.141 153)",
+        "tonalRamp": [
+          "#001200",
+          "#00300E",
+          "#005124",
+          "#0B743D",
+          "#2A9A57",
+          "#64BB80",
+          "#95DDA9",
+          "#C4FFD4"
+        ]
+      },
+      "severity-serious": {
+        "role": "secondary",
+        "displayName": "Serious Amber",
+        "canonical": "oklch(70.8% 0.151 65)",
+        "tonalRamp": [
+          "#1E0200",
+          "#411700",
+          "#693100",
+          "#924D00",
+          "#BE6B00",
+          "#DC9243",
+          "#FBBA7B",
+          "#FFE3AF"
+        ]
+      },
+      "severity-fatal": {
+        "role": "secondary",
+        "displayName": "Fatal Red",
+        "canonical": "oklch(57.2% 0.194 29)",
+        "tonalRamp": [
+          "#270000",
+          "#500000",
+          "#7D0E0A",
+          "#AD2920",
+          "#DE4437",
+          "#FC7666",
+          "#FFA494",
+          "#FFD1C2"
+        ]
+      },
+      "severity-slight-text": {
+        "role": "secondary",
+        "displayName": "Slight Green (text)",
+        "canonical": "oklch(53.3% 0.120 153)",
+        "tonalRamp": [
+          "#001102",
+          "#002F13",
+          "#0D4F2A",
+          "#257244",
+          "#3F9760",
+          "#6FB886",
+          "#9DDAAF",
+          "#CBFDD8"
+        ]
+      },
+      "severity-serious-text": {
+        "role": "secondary",
+        "displayName": "Serious Amber (text)",
+        "canonical": "oklch(56.3% 0.125 63)",
+        "tonalRamp": [
+          "#1B0400",
+          "#3E1A00",
+          "#643400",
+          "#8C5108",
+          "#B66F24",
+          "#D5955B",
+          "#F4BC8B",
+          "#FFE4BC"
+        ]
+      },
+      "severity-fatal-text": {
+        "role": "secondary",
+        "displayName": "Fatal Red (text)",
+        "canonical": "oklch(53.4% 0.182 28)",
+        "tonalRamp": [
+          "#250000",
+          "#4E0001",
+          "#7A1613",
+          "#A92F29",
+          "#D94B41",
+          "#F77A6D",
+          "#FFA799",
+          "#FFD3C7"
+        ]
+      },
+      "reflective-white": {
+        "role": "neutral",
+        "displayName": "Retroreflective White",
+        "canonical": "oklch(96.9% 0.004 122)",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#252524",
+          "#424240",
+          "#61615F",
+          "#828380",
+          "#A4A5A3",
+          "#C9C9C7",
+          "#EEEFED"
+        ]
+      },
+      "asphalt-text-muted": {
+        "role": "neutral",
+        "displayName": "Asphalt Muted Text",
+        "canonical": "oklch(82.6% 0.008 132)",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#242623",
+          "#414340",
+          "#60625E",
+          "#81837F",
+          "#A3A6A2",
+          "#C8CAC6",
+          "#EDEFEC"
+        ]
+      },
+      "concrete": {
+        "role": "neutral",
+        "displayName": "Concrete",
+        "canonical": "oklch(95.0% 0.005 135)",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#242524",
+          "#414241",
+          "#60625F",
+          "#818380",
+          "#A4A5A3",
+          "#C8C9C7",
+          "#EEEFED"
+        ]
+      },
+      "panel-white": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "kerb": {
+        "role": "neutral",
+        "displayName": "Kerb",
+        "canonical": "oklch(86.2% 0.008 139)",
+        "tonalRamp": [
+          "#0A0C0A",
+          "#242623",
+          "#404340",
+          "#5F625E",
+          "#80837F",
+          "#A3A6A2",
+          "#C7CAC6",
+          "#EDEFEC"
+        ]
+      },
+      "chart-muted": {
+        "role": "neutral",
+        "displayName": "Chart Muted",
+        "canonical": "oklch(79.3% 0.012 129)",
+        "tonalRamp": [
+          "#0A0C09",
+          "#242622",
+          "#40433E",
+          "#5F625C",
+          "#80847C",
+          "#A3A6A0",
+          "#C7CAC4",
+          "#EDEFEA"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(24.3% 0.006 258)",
+        "tonalRamp": [
+          "#0A0B0C",
+          "#242527",
+          "#404245",
+          "#5F6164",
+          "#808286",
+          "#A3A5A8",
+          "#C7C9CC",
+          "#EDEEF1"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "oklch(46.3% 0.011 258)",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#232528",
+          "#3F4246",
+          "#5E6167",
+          "#7E8389",
+          "#A1A5AB",
+          "#C6C9CE",
+          "#ECEFF3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The predicted class in the result panel, in its severity text colour. One per screen."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Product name in the asphalt header band."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Probability percentage inside each carriageway lane."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Chart titles written as the finding."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory text; tabular figures applied globally."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Tab opening paragraph, max 72ch."
+      },
+      "table": {
+        "displayName": "Table",
+        "purpose": "Numeric tables, right-aligned, tabular figures."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Subtitles, legends, captions and caveats in ink-muted."
+      },
+      "label": {
+        "displayName": "Group Label",
+        "purpose": "Uppercase name of an input group or data block; the panel's only title, never a kicker above a heading."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "The Predicted tag on the carriageway."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Overpass Mono, configured as Streamlit's code font; not used for figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tab-active-underline",
+        "value": "inset 0 -4px 0 #F2C230",
+        "purpose": "Painted 4px marking-yellow underline on the active tab. Not elevation; the system has no drop shadows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "live-remap",
+        "value": "instant re-render on input change",
+        "purpose": "The result panel recomputes on every input change with no Predict button; the build defines no animated transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "container-max",
+        "value": "1320px"
+      },
+      {
+        "name": "band-measure",
+        "value": "1160px"
+      },
+      {
+        "name": "streamlit-stack",
+        "value": "640px"
+      }
+    ],
+    "patterns": [
+      {
+        "name": "header-lane-dash",
+        "value": "repeating-linear-gradient(90deg, #F2C230 0 56px, transparent 56px 92px); height 5px",
+        "purpose": "Hard-stop dash under the header."
+      },
+      {
+        "name": "section-lane-dash",
+        "value": "repeating-linear-gradient(90deg, #F2C230 0 40px, transparent 40px 66px); height 4px",
+        "purpose": "Hard-stop dash opening each section."
+      },
+      {
+        "name": "lane-divider",
+        "value": "border-left: 4px dashed #F4F5F2",
+        "purpose": "Divider between carriageway lanes."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #F2C230; outline-offset: 2px",
+        "purpose": "Global :focus-visible ring."
+      },
+      {
+        "name": "selection",
+        "value": "background #F2C230; color #2B2D31",
+        "purpose": "Text selection."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Header Band and Tabs",
+      "kind": "nav",
+      "refersTo": "header-band",
+      "description": "Full-bleed asphalt band with the product name, lane-dash rule and tabs; active tab in marking yellow.",
+      "html": "<div class=\"ds-road\"><h1 class=\"ds-road-title\">Accident Severity Predictor</h1><p class=\"ds-road-sub\">Predicts whether a road accident is Slight, Serious or Fatal from 11 conditions.</p><div class=\"ds-road-dash\"></div><nav class=\"ds-tabs\"><a href=\"#\" class=\"ds-tab ds-tab-active\" aria-current=\"page\">Predict</a><a href=\"#\" class=\"ds-tab\">Model performance</a><a href=\"#\" class=\"ds-tab\">Data insights</a></nav></div>",
+      "css": ".ds-road { background: #2B2D31; color: #F4F5F2; padding: 30px 24px 0; font-family: Overpass, sans-serif; font-variant-numeric: tabular-nums; } .ds-road-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; margin: 0; color: #F4F5F2; } .ds-road-sub { color: #B9BCB8; margin: 6px 0 0; font-size: 0.95rem; } .ds-road-dash { height: 5px; margin: 22px 0 18px; background: repeating-linear-gradient(90deg, #F2C230 0 56px, transparent 56px 92px); } .ds-tabs { display: flex; gap: 32px; overflow-x: auto; } .ds-tab { color: #C4C7C2; text-decoration: none; font-weight: 600; font-size: 1rem; padding: 4px 0 12px; } .ds-tab:hover { color: #F4F5F2; } .ds-tab:focus-visible { outline: 2px solid #F2C230; outline-offset: 2px; } .ds-tab-active, .ds-tab-active:hover { color: #F2C230; box-shadow: inset 0 -4px 0 #F2C230; }"
+    },
+    {
+      "name": "Mode Selector",
+      "kind": "button",
+      "refersTo": "mode-segment-selected",
+      "description": "Two-segment mode control; the selected segment is painted asphalt with marking-yellow text.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\" aria-label=\"Prediction mode\"><button class=\"ds-seg-btn\" role=\"radio\" aria-checked=\"false\">Balanced</button><button class=\"ds-seg-btn\" role=\"radio\" aria-checked=\"true\">Safety-first</button></div>",
+      "css": ".ds-seg { display: inline-flex; font-family: Overpass, sans-serif; font-variant-numeric: tabular-nums; } .ds-seg-btn { font: inherit; background: #FFFFFF; color: #1E2023; border: 1px solid #CFD3CE; font-weight: 600; min-height: 42px; padding: 0 20px; cursor: pointer; } .ds-seg-btn:first-child { border-radius: 4px 0 0 4px; } .ds-seg-btn:last-child { border-radius: 0 4px 4px 0; border-left: 0; } .ds-seg-btn:hover { text-decoration: underline; text-underline-offset: 3px; } .ds-seg-btn:focus-visible { outline: 2px solid #F2C230; outline-offset: 2px; } .ds-seg-btn[aria-checked=\"true\"] { background: #2B2D31; border-color: #2B2D31; color: #F2C230; font-weight: 700; }"
+    },
+    {
+      "name": "Input Group",
+      "kind": "card",
+      "refersTo": "input-group",
+      "description": "White bordered panel on concrete grouping related inputs under a group label.",
+      "html": "<div class=\"ds-ground\"><fieldset class=\"ds-group\"><legend class=\"ds-group-name\">Conditions</legend><div class=\"ds-grid\"><label class=\"ds-field\">Light<select class=\"ds-select\"><option>Daylight</option><option>Darkness - no lighting</option></select></label><label class=\"ds-field\">Weather<select class=\"ds-select\"><option>Normal</option><option>Raining</option></select></label></div></fieldset></div>",
+      "css": ".ds-ground { background: #EDEFEC; padding: 16px; font-family: Overpass, sans-serif; font-variant-numeric: tabular-nums; color: #1E2023; } .ds-group { background: #FFFFFF; border: 1px solid #CFD3CE; border-radius: 4px; padding: 16px; margin: 0; } .ds-group-name { float: left; width: 100%; padding: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #55595F; margin: 0 0 12px; } .ds-grid { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .ds-field { display: grid; gap: 6px; font-size: 0.9rem; } .ds-select { font: inherit; font-size: 0.95rem; padding: 9px 10px; border: 1px solid #CFD3CE; border-radius: 4px; background: #FFFFFF; color: #1E2023; } .ds-select:hover { border-color: #55595F; } .ds-select:focus-visible { border-color: #2B2D31; outline: 2px solid #F2C230; outline-offset: 2px; }"
+    },
+    {
+      "name": "Carriageway Strip",
+      "kind": "custom",
+      "refersTo": "carriageway",
+      "description": "Signature: class probabilities as lanes of a road, dashed white dividers, severity edge lines, predicted lane lit and tagged.",
+      "html": "<div class=\"ds-cw\" role=\"img\" aria-label=\"Slight 36%, Serious 44%, Fatal 20%\"><div class=\"ds-lane\" style=\"flex:36 1 0\"><div class=\"ds-lane-name\">Slight</div><div class=\"ds-lane-val\">36%</div><div class=\"ds-edge\" style=\"background:#2E9E5B\"></div></div><div class=\"ds-lane\" style=\"flex:44 1 0\"><div class=\"ds-lane-name\">Serious</div><div class=\"ds-lane-val\">44%</div><div class=\"ds-edge\" style=\"background:#E08A1E\"></div></div><div class=\"ds-lane ds-lane-pick\" style=\"flex:20 1 0\"><div class=\"ds-lane-name\">Fatal</div><div class=\"ds-lane-val\">20%</div><span class=\"ds-tag\">Predicted</span><div class=\"ds-edge\" style=\"background:#D2362B\"></div></div></div>",
+      "css": ".ds-cw { display: flex; min-height: 96px; background: #2B2D31; border-radius: 3px; overflow: hidden; font-family: Overpass, sans-serif; font-variant-numeric: tabular-nums; } .ds-lane { position: relative; padding: 12px 10px 20px 12px; color: #F4F5F2; min-width: 78px; box-sizing: border-box; } .ds-lane + .ds-lane { border-left: 4px dashed #F4F5F2; } .ds-lane-name { font-weight: 600; font-size: 0.95rem; } .ds-lane-val { font-size: 1.6rem; font-weight: 800; line-height: 1.2; } .ds-edge { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; } .ds-lane-pick { background: #3A3D42; } .ds-tag { display: block; width: fit-content; margin-top: 4px; padding: 1px 5px 0; background: #F2C230; color: #2B2D31; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 2px; }"
+    },
+    {
+      "name": "Result Panel",
+      "kind": "card",
+      "refersTo": "result-panel",
+      "description": "White panel with the predicted class at display size in its severity text colour, the explanation and the factor rows.",
+      "html": "<div class=\"ds-result\" aria-live=\"polite\"><h2 class=\"ds-result-class\" style=\"color:#C0302A\">Fatal injury</h2><p class=\"ds-result-meta\">Predicted severity in <b>Safety-first</b> mode. It updates as you change any input.</p><h3 class=\"ds-factors-h\">High-risk conditions in this accident</h3><div class=\"ds-factor\"><span>Darkness with no street lighting</span><span><b>27.0%</b> <small>serious or fatal</small></span></div><div class=\"ds-factor\"><span>Single-vehicle accident</span><span><b>23.5%</b> <small>serious or fatal</small></span></div><p class=\"ds-note\">Average across all training accidents: 13.7% serious or fatal.</p></div>",
+      "css": ".ds-result { background: #FFFFFF; border: 1px solid #CFD3CE; border-radius: 4px; padding: 26px 28px 24px; color: #1E2023; font-family: Overpass, sans-serif; font-variant-numeric: tabular-nums; } .ds-result-class { font-size: 3.4rem; font-weight: 800; line-height: 1; margin: 0; letter-spacing: -0.02em; } .ds-result-meta { color: #55595F; margin: 10px 0 22px; font-size: 1rem; } .ds-factors-h { font-size: 1rem; font-weight: 700; margin: 0 0 10px; padding-top: 16px; border-top: 1px solid #CFD3CE; } .ds-factor { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 7px 0; border-bottom: 1px dashed #CFD3CE; } .ds-factor b { font-weight: 700; } .ds-factor small { color: #55595F; } .ds-note { color: #55595F; font-size: 0.9rem; margin-top: 12px; }"
+    },
+    {
+      "name": "Numeric Table",
+      "kind": "custom",
+      "refersTo": "table-cell",
+      "description": "Every model in one right-aligned tabular-figure grid; best value marked with the marking tint.",
+      "html": "<table class=\"ds-tbl\"><thead><tr><th class=\"ds-l\">Model</th><th>Accuracy</th><th>Macro F1</th></tr></thead><tbody><tr><th class=\"ds-l\">RF tuned</th><td>78.4%</td><td class=\"ds-best\">0.462</td></tr><tr><th class=\"ds-l\">Logistic Regression</th><td>61.2%</td><td>0.391</td></tr></tbody></table>",
+      "css": ".ds-tbl { border-collapse: collapse; width: 100%; background: #FFFFFF; font-size: 0.95rem; color: #1E2023; font-family: Overpass, sans-serif; font-variant-numeric: tabular-nums; } .ds-tbl th, .ds-tbl td { padding: 9px 12px; border: 1px solid #CFD3CE; text-align: right; white-space: nowrap; } .ds-tbl thead th { background: #EDEFEC; font-weight: 700; } .ds-tbl th.ds-l { text-align: left; font-weight: 600; } .ds-tbl td.ds-best { background: #FBEFC4; font-weight: 800; }"
+    },
+    {
+      "name": "Lane-Dash Section Rule",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Dashed marking-yellow rule that opens each section, reused from the header's lane marking.",
+      "html": "<div class=\"ds-sec\"><div class=\"ds-lane-rule\"></div><h3 class=\"ds-sec-title\">Every model compared on the held-out validation set</h3></div>",
+      "css": ".ds-sec { background: #EDEFEC; padding: 16px; font-family: Overpass, sans-serif; font-variant-numeric: tabular-nums; color: #1E2023; } .ds-lane-rule { height: 4px; margin: 8px 0 4px; background: repeating-linear-gradient(90deg, #F2C230 0 40px, transparent 40px 66px); } .ds-sec-title { font-size: 1.5rem; font-weight: 700; margin: 12px 0 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Carriageway",
+    "overview": "The app is painted like the road it predicts on. An asphalt band carries the product name and the tabs, a dashed marking-yellow lane rule runs beneath it, and the working ground below is pale concrete with white panels bordered in kerb grey. The signature is the carriageway strip: the three severity probabilities drawn as lanes of a road, split by dashed white lane lines, each lane carrying a coloured edge line in its severity colour. Everything is flat paint. Depth comes from the difference between asphalt, concrete and white, never from light or blur.\n\nDensity is that of an instrument panel read from a classroom projector: large predicted class, numbers in tabular figures, short sentences, and every metric for every model in one table rather than spread across tiles. The type is Overpass, a descendant of the Highway Gothic road-sign lettering, set heavy for anything that must be read from the back of a room.\n\nSeverity colour is reserved. Green, amber and red appear only where they mean Slight, Serious or Fatal; the interface chrome is asphalt, white and marking yellow.",
+    "keyCharacteristics": [
+      "Asphalt shell (header band and tab bar) bled to the full viewport width over a concrete working ground.",
+      "Marking yellow is the one interactive accent: active tab, selected mode, focus ring, text selection, lane-dash rules, the Predicted tag.",
+      "Probabilities as a carriageway of lanes with dashed white dividers and severity edge lines.",
+      "Flat paint only: hairline kerb borders and hard-stop dash patterns, no shadows, glass or colour blends.",
+      "One typeface family, Overpass, with tabular figures everywhere."
+    ],
+    "rules": [
+      {
+        "name": "The Severity Means Severity Rule",
+        "body": "Green, amber and red appear only to encode Slight, Serious and Fatal. They never mark success, warning or error states in the interface, and never decorate.",
+        "section": "colors"
+      },
+      {
+        "name": "The Text Variant Rule",
+        "body": "A severity written as text on white uses its text variant (severity-*-text); the brighter fill variant is for edge lines, bars and marks only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paint On Road Rule",
+        "body": "Marking yellow is applied as paint: on asphalt, as an outline, as a dash, or as a tag. It is not a text colour on concrete or white.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "All type is Overpass. Overpass Mono is reserved for code, not for figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Finding As Title Rule",
+        "body": "A chart title states what the chart shows (\"Junction type, day of week and hour of day matter most\"); the subtitle states the measure and the method.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paint Rule",
+        "body": "Surfaces are painted, not lit. Hard-stop patterns (the lane-dash rule is a repeating hard-stop stripe) are paint and belong to the world; smooth blends between colours do not.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the shell asphalt and the working ground concrete, with content on white panels bordered 1px in kerb.",
+      "Do use marking yellow for the single active or selected state on any control, and for the 2px focus ring.",
+      "Do draw class probabilities as the carriageway: dashed white lane lines, severity edge lines, the predicted lane lit.",
+      "Do write a severity on white in its text variant, and use the fill variant only for lines, bars and marks.",
+      "Do set every number in tabular figures and right-align numeric table columns.",
+      "Do put every metric for every model in one table and mark the best value with the marking tint.",
+      "Do title charts with the finding and subtitle them with the measure."
+    ],
+    "donts": [
+      "Don't use green, amber or red for anything other than Slight, Serious and Fatal.",
+      "Don't add drop shadows, glass, blur or smooth colour gradients; hard-stop dash patterns are the only patterned paint.",
+      "Don't return to the default Streamlit look: white page, sidebar form, emoji headers, metric tiles.",
+      "Don't turn the app into a dark neon ML dashboard; asphalt is the shell, not the page.",
+      "Don't set marking yellow as text on concrete or white.",
+      "Don't place an uppercase label above a heading as a kicker; the group label names a panel of controls or data and is that panel's only title."
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+[server]
+enableStaticServing = true
+headless = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#2B2D31"
+backgroundColor = "#EDEFEC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1E2023"
+borderColor = "#CFD3CE"
+showWidgetBorder = true
+baseRadius = "4px"
+font = "Overpass"
+headingFont = "Overpass"
+codeFont = "Overpass Mono"
+baseFontSize = 16
+
+[[theme.fontFaces]]
+family = "Overpass"
+url = "app/static/fonts/overpass-latin.woff2"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "Overpass Mono"
+url = "app/static/fonts/overpass-mono-latin.woff2"
+weight = "300 700"
